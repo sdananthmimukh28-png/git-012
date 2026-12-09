@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ใบเสร็จรับเงิน {{ order.order_id }} - ผักสดส่งตรงจากสวน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 28px 16px;
+    }
+    .actions {
+      max-width: 760px;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: #15803d; color: #fff; }
+    .btn-primary:hover { background: #166534; }
+    .btn-outline { background: #fff; color: #1e293b; border: 1px solid #cbd5e1; }
+    .receipt-sheet {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 14px;
+      padding: 34px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    .receipt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 2px solid #15803d;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .shop-title { font-size: 1.45rem; font-weight: 700; color: #166534; margin: 0; }
+    .doc-title { font-size: 1.25rem; font-weight: 700; text-align: right; }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 22px;
+      background: #f8fafc;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+    @media (max-width: 600px) { .info-grid { grid-template-columns: 1fr; } }
+    .info-label { font-size: 0.82rem; color: #64748b; }
+    .info-val { font-weight: 600; font-size: 0.95rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+    th, td {
+      padding: 11px 10px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      font-size: 0.94rem;
+    }
+    th {
+      background: #f0fdf4;
+      color: #166534;
+      font-weight: 600;
+    }
+    .num { text-align: right; }
+    .total-box {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 24px;
+      padding: 14px 16px;
+      background: #dcfce7;
+      border-radius: 10px;
+      color: #14532d;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .footer-note {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: #64748b;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .no-print { display: none !important; }
+      .receipt-sheet {
+        box-shadow: none;
+        border: none;
+        padding: 10px;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="actions no-print">
+    <a class="btn btn-outline" href="{{ url_for('index') }}">← กลับหน้าร้านค้า</a>
+    <button class="btn btn-primary" onclick="window.print()">🖨️ พิมพ์ใบเสร็จ / บันทึกเป็น PDF</button>
+  </div>
+
+  <article class="receipt-sheet">
+    <header class="receipt-header">
+      <div>
+        <h1 class="shop-title">🥬 ผักสดส่งตรงจากสวน</h1>
+        <div style="font-size:0.88rem; color:#475569;">ระบบจำหน่ายผักสดจากเกษตรกรไทย</div>
+      </div>
+      <div>
+        <div class="doc-title">ใบเสร็จรับเงิน / ใบส่งสินค้า</div>
+        <div style="font-size:0.9rem; color:#475569; text-align:right;">เลขที่: <strong>{{ order.order_id }}</strong></div>
+        <div style="font-size:0.85rem; color:#64748b; text-align:right;">วันที่: {{ order.created_at }}</div>
+      </div>
+    </header>
+
+    <section class="info-grid">
+      <div>
+        <div class="info-label">ชื่อผู้รับ</div>
+        <div class="info-val">{{ order.customer_name }}</div>
+        <div class="info-label" style="margin-top:8px;">เบอร์โทรศัพท์</div>
+        <div class="info-val">{{ order.customer_phone }}</div>
+      </div>
+      <div>
+        <div class="info-label">ที่อยู่จัดส่ง</div>
+        <div class="info-val">{{ order.shipping_address }}</div>
+      </div>
+    </section>
+
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>ชนิดผัก</th>
+          <th>แหล่งปลูก / สวนเกษตรกร</th>
+          <th class="num">ราคา/กก.</th>
+          <th class="num">จำนวน (กก.)</th>
+          <th class="num">รวม (บาท)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in order['items'] %}
+          <tr>
+            <td>{{ loop.index }}</td>
+            <td><strong>{{ item.veggie_name }}</strong></td>
+            <td>{{ item.farm_name }}</td>
+            <td class="num">{{ item.price | fmt_num }}</td>
+            <td class="num">{{ item.qty | fmt_num }}</td>
+            <td class="num"><strong>{{ item.subtotal | fmt_num }}</strong></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="total-box">
+      <span>ยอดเงินสุทธิที่ชำระ</span>
+      <span>{{ order.total_amount | fmt_num }} บาท</span>
+    </div>
+
+    <div class="footer-note">
+      ขอบคุณที่อุดหนุนผักสดจากเกษตรกรไทย • ตัดสต๊อกและบันทึกยอดขายอัตโนมัติแล้ว
+    </div>
+  </article>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เข้าสู่ระบบสำหรับลูกค้า - ผักสดส่งตรงจากสวน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f4f7f2;
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 16px;
+      padding: 28px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    h1 { margin: 0 0 6px; font-size: 1.4rem; color: #166534; }
+    .subtitle { margin: 0 0 18px; color: #64748b; font-size: 0.92rem; }
+    .alert {
+      padding: 11px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-left: 4px solid;
+    }
+    .alert-warning { background: #fef9c3; border-color: #eab308; color: #854d0e; }
+    .alert-danger  { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .alert-success { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 5px; }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    input:focus { outline: 2px solid #86efac; border-color: #15803d; }
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      background: #15803d;
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .btn:hover { background: #166534; }
+    .links {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: #475569;
+    }
+    .links a { color: #15803d; font-weight: 600; text-decoration: none; }
+    .links a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🔑 เข้าสู่ระบบลูกค้า</h1>
+    <p class="subtitle">เข้าสู่ระบบด้วยเบอร์โทรศัพท์และรหัสผ่านที่สมัครไว้</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('customer_login') }}" method="POST">
+      <div class="form-group">
+        <label for="phone">เบอร์โทรศัพท์</label>
+        <input type="tel" id="phone" name="phone" required value="{{ phone or '' }}"
+               placeholder="เช่น 0812345678" />
+      </div>
+      <div class="form-group">
+        <label for="password">รหัสผ่าน</label>
+        <input type="password" id="password" name="password" required placeholder="กรอกรหัสผ่าน" />
+      </div>
+      <button type="submit" class="btn">เข้าสู่ระบบ</button>
+    </form>
+
+    <div class="links">
+      <a href="{{ url_for('index') }}">← กลับหน้าแรก</a>
+      <a href="{{ url_for('register') }}">ยังไม่มีบัญชี? สมัครสมาชิก</a>
+    </div>
+  </div>
+</body>
+</html>

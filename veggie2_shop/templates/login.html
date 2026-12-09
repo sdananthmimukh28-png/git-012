@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เข้าสู่ระบบหลังบ้าน (พนักงาน / เจ้าของร้าน) - ผักสดส่งตรงจากสวน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0f172a;
+      color: #1e293b;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+    h1 { margin: 0 0 6px; font-size: 1.38rem; color: #14532d; }
+    .subtitle { margin: 0 0 18px; color: #64748b; font-size: 0.9rem; }
+    .alert {
+      padding: 11px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border-left: 4px solid;
+    }
+    .alert-warning { background: #fef9c3; border-color: #eab308; color: #854d0e; }
+    .alert-danger  { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .alert-info    { background: #e0f2fe; border-color: #0284c7; color: #0c4a6e; }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 5px; }
+    input, select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    input:focus { outline: 2px solid #86efac; border-color: #15803d; }
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      background: #15803d;
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #166534; }
+    .hint-box {
+      margin-top: 16px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      color: #475569;
+    }
+    .hint-box code {
+      background: #e2e8f0;
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: #0f172a;
+    }
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.9rem;
+      color: #15803d;
+      font-weight: 600;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🔐 ยืนยันตัวตนเข้าสู่ระบบหลังบ้าน</h1>
+    <p class="subtitle">สำหรับพนักงานเข้าเพิ่มผลผลิต และเจ้าของร้านจัดการสต๊อก/ดูยอดขาย</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <form action="{{ url_for('login') }}" method="POST">
+      <div class="form-group">
+        <label for="username">บัญชีผู้ใช้งาน (พนักงาน / เจ้าของร้าน)</label>
+        <input type="text" id="username" name="username" required
+               value="{{ username or 'staff' }}" placeholder="staff หรือ admin" />
+      </div>
+      <div class="form-group">
+        <label for="password">รหัสผ่าน</label>
+        <input type="password" id="password" name="password" required placeholder="กรอกรหัสผ่าน" />
+      </div>
+      <button type="submit" class="btn">เข้าสู่โหมดหลังบ้าน</button>
+    </form>
+
+    <div class="hint-box">
+      <strong>บัญชีทดสอบเริ่มต้น:</strong><br />
+      • พนักงาน (เพิ่มผลผลิต): ชื่อผู้ใช้ <code>staff</code> / รหัสผ่าน <code>staff1234</code><br />
+      • เจ้าของร้าน (Admin): ชื่อผู้ใช้ <code>admin</code> / รหัสผ่าน <code>admin1234</code>
+    </div>
+
+    <a class="back-link" href="{{ url_for('index') }}">← กลับไปหน้าร้านค้า</a>
+  </div>
+</body>
+</html>

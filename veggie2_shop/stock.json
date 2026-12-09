@@ -1,0 +1,116 @@
+{
+  "farms": [
+    {
+      "id": 1,
+      "farm_name": "สวนลุงสมชาย (เชียงใหม่)",
+      "veggie_name": "ผักกาดขาว",
+      "price": 25,
+      "stock": 48
+    },
+    {
+      "id": 2,
+      "farm_name": "ไร่ป้าศรี (นครปฐม)",
+      "veggie_name": "คะน้าฮ่องกง",
+      "price": 30,
+      "stock": 37
+    },
+    {
+      "id": 3,
+      "farm_name": "ฟาร์มออร์แกนิก (ราชบุรี)",
+      "veggie_name": "ผักสลัดกรีนโอ๊ค",
+      "price": 45,
+      "stock": 30
+    },
+    {
+      "id": 4,
+      "farm_name": "สวนเกษตรพอเพียง (เพชรบูรณ์)",
+      "veggie_name": "กะหล่ำปลี",
+      "price": 20,
+      "stock": 60
+    },
+    {
+      "id": 5,
+      "farm_name": "วิสาหกิจชุมชน (สิงห์บุรี)",
+      "veggie_name": "ผักบุ้งจีน",
+      "price": 15,
+      "stock": 80
+    },
+    {
+      "id": 6,
+      "farm_name": "สวนของสมใจ รักเธอ",
+      "veggie_name": "ต้นหอม",
+      "price": 15,
+      "stock": 30,
+      "owner_member_id": 1,
+      "owner_name": "สมใจ รักเธอ"
+    }
+  ],
+  "members": [
+    {
+      "id": 1,
+      "name": "สมใจ รักเธอ",
+      "phone": "่้่0888888888",
+      "address": "100/2 หมู่12 ต.ใบ อ.ไม้ จ.ต้น",
+      "password_hash": "scrypt:32768:8:1$UARyXoB70gu43q0D$25557c5813b3236910046f9f4946513b2c4e76e2f5181238503db04660657afeab939dbb808d9317b8ce5cfbbf0d2b837aef2bacc25287c875eaeeeb4d517bb7",
+      "created_at": "09/12/2026 10:22:11"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "INV-20261209-0001",
+      "created_at": "09/12/2026 10:14:00",
+      "member_id": null,
+      "customer_name": "สมใจ รักเธอ",
+      "customer_phone": "0882468864",
+      "shipping_address": "100/2 หมู่12 ต.ใบ อ.ไม้ จ.ต้น",
+      "items": [
+        {
+          "farm_id": 1,
+          "farm_name": "สวนลุงสมชาย (เชียงใหม่)",
+          "veggie_name": "ผักกาดขาว",
+          "price": 25,
+          "qty": 2,
+          "subtotal": 50.0
+        },
+        {
+          "farm_id": 2,
+          "farm_name": "ไร่ป้าศรี (นครปฐม)",
+          "veggie_name": "คะน้าฮ่องกง",
+          "price": 30,
+          "qty": 3,
+          "subtotal": 90.0
+        }
+      ],
+      "total_amount": 140.0
+    }
+  ],
+  "staff_accounts": [
+    {
+      "username": "staff",
+      "name": "พนักงานประจำสวน",
+      "role": "พนักงาน",
+      "password_hash": "scrypt:32768:8:1$Fvpp5bcUPlgRyhMV$f7f20b4b558a415489237bd78c4df9c5f86650263f35f0b2df461e9ef7bd3a5086e6a022bf51ddd073dea05468b22bc9ff00a32e3e7e5ce58ca41e01e842826e"
+    },
+    {
+      "username": "admin",
+      "name": "เจ้าของร้าน",
+      "role": "เจ้าของร้าน",
+      "password_hash": "scrypt:32768:8:1$GgS4IlZ1JhYcyush$10f90304ec8c1141fcf7f4995cce4fa58d7510693ebc17b3583d8bcce67a7ea7dc37f5b2476e517198e8eda2a7fbb16366c230b38252f44fefbbf7a3bb0c6e75"
+    }
+  ],
+  "harvest_logs": [
+    {
+      "logged_at": "09/12/2026 10:32:45",
+      "staff_username": "member:1",
+      "staff_name": "สมใจ รักเธอ",
+      "staff_role": "สมาชิกผู้ขาย",
+      "farm_id": 6,
+      "farm_name": "สวนของสมใจ รักเธอ",
+      "veggie_name": "ต้นหอม",
+      "added_qty": 30,
+      "previous_stock": 0,
+      "new_stock": 30,
+      "note": "สมาชิกวางขายสินค้าใหม่"
+    }
+  ]
+}

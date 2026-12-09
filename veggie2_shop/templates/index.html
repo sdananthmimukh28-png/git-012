@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ผักสดส่งตรงจากสวน - ระบบสั่งซื้อผักสดออนไลน์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7f2;
+      --surface: #ffffff;
+      --primary: #15803d;
+      --primary-dark: #166534;
+      --primary-soft: #dcfce7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warning-bg: #fef9c3;
+      --warning-border: #eab308;
+      --warning-text: #854d0e;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    .navbar {
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      transition: background 0.2s;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.24); }
+    .nav-btn.accent {
+      background: #facc15;
+      color: #422006;
+      font-weight: 600;
+    }
+    .nav-btn.accent:hover { background: #fde047; }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+    }
+    .hero-summary {
+      background: linear-gradient(135deg, #14532d 0%, #16a34a 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .hero-summary h1 {
+      margin: 0 0 4px;
+      font-size: 1.55rem;
+    }
+    .hero-summary p {
+      margin: 0;
+      opacity: 0.92;
+      font-size: 0.95rem;
+    }
+    .sales-box {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 12px;
+      padding: 12px 20px;
+      text-align: right;
+      min-width: 230px;
+    }
+    .sales-box .label { font-size: 0.85rem; opacity: 0.9; }
+    .sales-box .value { font-size: 1.65rem; font-weight: 700; color: #fef08a; }
+
+    .alert {
+      padding: 13px 18px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-weight: 500;
+      border-left: 5px solid;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .alert-success { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .alert-warning { background: var(--warning-bg); border-color: var(--warning-border); color: var(--warning-text); }
+    .alert-danger  { background: var(--danger-soft); border-color: var(--danger); color: #7f1d1d; }
+    .alert-info    { background: #e0f2fe; border-color: #0284c7; color: #0c4a6e; }
+    #liveWarning { display: none; }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .layout-grid { grid-template-columns: 1fr; }
+    }
+    .section-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary-dark);
+    }
+    .farm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .farm-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease;
+    }
+    .farm-card:hover { transform: translateY(-2px); }
+    .status-bar {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .status-green {
+      background: #16a34a;
+      color: #ffffff;
+    }
+    .status-red {
+      background: #dc2626;
+      color: #ffffff;
+    }
+    .veggie-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 2px 0;
+      color: #0f172a;
+    }
+    .farm-name {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .seller-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .seller-badge.mine {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .seller-banner {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .price-tag { font-size: 1.15rem; font-weight: 700; color: var(--primary); }
+    .stock-tag { font-size: 0.92rem; font-weight: 600; }
+    .order-inline {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    input[type="number"], input[type="text"], select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #86efac;
+      border-color: var(--primary);
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 15px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, opacity 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid #cbd5e1; }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-danger-sm { background: #fee2e2; color: #b91c1c; padding: 6px 10px; font-size: 0.82rem; }
+    .btn-sm { padding: 7px 11px; font-size: 0.84rem; }
+
+    .sidebar-stack { display: flex; flex-direction: column; gap: 18px; }
+    .cart-item {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .cart-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      margin-top: 8px;
+      border-top: 2px dashed var(--border);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .form-group { margin-bottom: 11px; }
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .history-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .history-table th, .history-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    .history-table th { color: var(--muted); font-weight: 600; }
+    .empty-note {
+      text-align: center;
+      color: var(--muted);
+      padding: 18px 8px;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="{{ url_for('index') }}">
+      <span>🥬 ผักบ้านไร่</span>
+    </a>
+    <nav class="nav-links">
+      {% if customer %}
+        <span class="nav-btn">👤 สมาชิก: {{ customer.name }}</span>
+        <a class="nav-btn" style="background:#0ea5e9; color:#fff; font-weight:600;" href="{{ url_for('member_products') }}">🌿 วางขายสินค้าของฉัน</a>
+        <a class="nav-btn" href="{{ url_for('customer_logout') }}">ออกจากระบบลูกค้า</a>
+      {% else %}
+        <a class="nav-btn" href="{{ url_for('register') }}">📝 สมัครสมาชิกใหม่</a>
+        <a class="nav-btn" href="{{ url_for('customer_login') }}">🔑 เข้าสู่ระบบลูกค้า</a>
+      {% endif %}
+      {% if staff_user %}
+        <a class="nav-btn accent" href="{{ url_for('admin') }}">🛠️ หลังบ้าน ({{ staff_user.name }})</a>
+      {% else %}
+        <a class="nav-btn accent" href="{{ url_for('login') }}">🛠️ เข้าสู่ระบบหลังบ้าน/พนักงาน</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero-summary">
+      <div>
+        <h1>ระบบสั่งซื้อผักสดออนไลน์ "ผักบ้านไร่"</h1>
+        <p>คัดสรรผักสดคุณภาพจากเกษตรกรไทย สั่งซื้อง่าย ตัดสต๊อกอัตโนมัติ พร้อมออกใบเสร็จรับเงินทันที</p>
+      </div>
+      <div class="sales-box">
+        <div class="label">สรุปยอดขายรวมทั้งหมดของร้าน</div>
+        <div class="value">{{ total_sales | fmt_num }} บาท</div>
+      </div>
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div id="liveWarning" class="alert alert-warning" role="alert">
+      <span id="liveWarningText"></span>
+    </div>
+
+    <div class="seller-banner">
+      {% if customer %}
+        <div>
+          <strong>🌿 สิทธิพิเศษสำหรับสมาชิก ({{ customer.name }})</strong>
+          <div style="font-size:0.88rem; color:#065f46;">คุณสามารถนำผักหรือผลผลิตของคุณมาวางขายบนหน้าร้าน และดูออเดอร์ของลูกค้าได้ด้วยตนเอง</div>
+        </div>
+        <a class="btn btn-primary" href="{{ url_for('member_products') }}">➕ วางขาย / จัดการสินค้าของฉัน</a>
+      {% else %}
+        <div>
+          <strong>🌱 อยากนำผักสดของคุณมาวางขายบนหน้าร้านด้วยใช่ไหม?</strong>
+          <div style="font-size:0.88rem; color:#065f46;">เพียงสมัครสมาชิกและเข้าสู่ระบบ ก็สามารถเพิ่มรายการสินค้าของตนเองมาวางขายได้ทันที</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <a class="btn btn-outline" href="{{ url_for('customer_login') }}">🔑 เข้าสู่ระบบ</a>
+          <a class="btn btn-primary" href="{{ url_for('register') }}">📝 สมัครสมาชิก</a>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="layout-grid">
+      <!-- Left Column: Farm List + Quick Selector + Purchase History -->
+      <div style="display: flex; flex-direction: column; gap: 22px;">
+        <section>
+          <h2 class="section-title">🌱 ข้อมูลผักสดจากสวนเกษตรกร ({{ farms | length }} แหล่ง)</h2>
+          <div class="farm-grid">
+            {% for farm in farms %}
+              <article class="card farm-card">
+                <div>
+                  {% if farm.stock > 0 %}
+                    <div class="status-bar status-green">● พร้อมจำหน่าย (เหลือ {{ farm.stock | fmt_num }} กก.)</div>
+                  {% else %}
+                    <div class="status-bar status-red">✕ สินค้าหมด</div>
+                  {% endif %}
+                  <div class="veggie-name">{{ farm.veggie_name }}</div>
+                  <div class="farm-name">📍 {{ farm.farm_name }}</div>
+                  {% if farm.owner_member_id %}
+                    {% if customer and farm.owner_member_id == customer.id %}
+                      <span class="seller-badge mine">⭐ สินค้าที่คุณวางขาย</span>
+                    {% else %}
+                      <span class="seller-badge">🏷️ สินค้าจากสมาชิก: {{ farm.owner_name }}</span>
+                    {% endif %}
+                  {% endif %}
+                </div>
+
+                <div class="meta-row">
+                  <span class="price-tag">{{ farm.price | fmt_num }} บาท/กก.</span>
+                  <span class="stock-tag">สต๊อก: {{ farm.stock | fmt_num }} กก.</span>
+                </div>
+
+                <form action="{{ url_for('add_to_cart') }}" method="POST"
+                      class="order-inline js-stock-check"
+                      data-stock="{{ farm.stock }}"
+                      data-veggie="{{ farm.veggie_name }}">
+                  <input type="hidden" name="farm_id" value="{{ farm.id }}" />
+                  <input type="number" name="qty" min="1" step="1" value="1"
+                         style="max-width: 90px;"
+                         {% if farm.stock == 0 %}disabled{% endif %}
+                         aria-label="จำนวนกิโลกรัม {{ farm.veggie_name }}" />
+                  <button type="submit" class="btn btn-primary" style="flex: 1;"
+                          {% if farm.stock == 0 %}disabled{% endif %}>
+                    {% if farm.stock > 0 %}🛒 ใส่ตะกร้า{% else %}สินค้าหมด{% endif %}
+                  </button>
+                </form>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+
+        <!-- Quick Selector Form -->
+        <section class="card">
+          <h2 class="section-title">⚡ เลือกสวนและระบุจำนวนกิโลกรัมด่วน</h2>
+          <form action="{{ url_for('add_to_cart') }}" method="POST" id="quickOrderForm"
+                style="display: grid; grid-template-columns: 2fr 1fr auto; gap: 10px; align-items: end;">
+            <div>
+              <label for="quick_farm_id" style="display:block; font-size:0.86rem; font-weight:600; margin-bottom:4px;">เลือกสวนเกษตรกร</label>
+              <select name="farm_id" id="quick_farm_id" required>
+                {% for farm in farms %}
+                  <option value="{{ farm.id }}" data-stock="{{ farm.stock }}" data-veggie="{{ farm.veggie_name }}">
+                    {{ farm.veggie_name }} - {{ farm.farm_name }} ({{ farm.price | fmt_num }} บ./กก. | เหลือ {{ farm.stock | fmt_num }} กก.)
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+            <div>
+              <label for="quick_qty" style="display:block; font-size:0.86rem; font-weight:600; margin-bottom:4px;">จำนวน (กก.)</label>
+              <input type="number" name="qty" id="quick_qty" min="1" step="1" value="1" required />
+            </div>
+            <button type="submit" class="btn btn-primary">เพิ่มลงตะกร้า</button>
+          </form>
+        </section>
+
+        <!-- Purchase History -->
+        <section class="card">
+          <h2 class="section-title">🧾 ประวัติการสั่งซื้อ</h2>
+          {% if orders %}
+            <div style="overflow-x: auto;">
+              <table class="history-table">
+                <thead>
+                  <tr>
+                    <th>เลขที่บิล</th>
+                    <th>วันที่-เวลา</th>
+                    <th>ยอดรวม</th>
+                    <th>ใบเสร็จ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for order in orders %}
+                    <tr>
+                      <td><strong>{{ order.order_id }}</strong></td>
+                      <td>{{ order.created_at }}</td>
+                      <td>{{ order.total_amount | fmt_num }} บาท</td>
+                      <td>
+                        <a class="btn btn-outline btn-sm" href="{{ url_for('receipt', order_id=order.order_id) }}">
+                          ดู/พิมพ์ใบเสร็จ
+                        </a>
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% else %}
+            <div class="empty-note">
+              {% if customer %}
+                ยังไม่มีประวัติการสั่งซื้อในบัญชีของคุณ
+              {% else %}
+                ยังไม่มีประวัติการสั่งซื้อในรอบนี้ (หากเป็นสมาชิก <a href="{{ url_for('customer_login') }}" style="color:#15803d; text-decoration:underline;">เข้าสู่ระบบ</a> เพื่อดูประวัติทั้งหมด)
+              {% endif %}
+            </div>
+          {% endif %}
+        </section>
+      </div>
+
+      <!-- Right Column: Cart + Shipping + Checkout -->
+      <aside class="sidebar-stack">
+        <section class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h2 class="section-title" style="margin:0;">🧺 ตะกร้าสินค้า</h2>
+            {% if cart_items %}
+              <form action="{{ url_for('clear_cart') }}" method="POST">
+                <button type="submit" class="btn btn-outline btn-sm">ล้างตะกร้า</button>
+              </form>
+            {% endif %}
+          </div>
+
+          {% if cart_items %}
+            {% for item in cart_items %}
+              <div class="cart-item">
+                <div class="cart-item-top">
+                  <div>
+                    <strong>{{ item.veggie_name }}</strong>
+                    <div style="font-size:0.82rem; color:var(--muted);">{{ item.farm_name }} ({{ item.price | fmt_num }} บ./กก.)</div>
+                  </div>
+                  <strong>{{ item.subtotal | fmt_num }} บ.</strong>
+                </div>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <form action="{{ url_for('update_cart', farm_id=item.farm_id) }}" method="POST"
+                        class="js-stock-check"
+                        data-stock="{{ item.stock }}"
+                        data-veggie="{{ item.veggie_name }}"
+                        style="display:flex; gap:6px; align-items:center; flex:1;">
+                    <input type="number" name="qty" min="1" step="1" value="{{ item.qty }}" style="max-width:78px; padding:5px 8px;" />
+                    <button type="submit" class="btn btn-outline btn-sm">อัปเดต</button>
+                  </form>
+                  <form action="{{ url_for('update_cart', farm_id=item.farm_id) }}" method="POST">
+                    <input type="hidden" name="action" value="remove" />
+                    <button type="submit" class="btn btn-danger-sm">ลบ</button>
+                  </form>
+                </div>
+              </div>
+            {% endfor %}
+
+            <div class="cart-total-row">
+              <span>ยอดรวมทั้งหมด</span>
+              <span>{{ cart_total | fmt_num }} บาท</span>
+            </div>
+          {% else %}
+            <div class="empty-note">ยังไม่มีสินค้าในตะกร้า เลือกผักจากสวนทางด้านซ้ายได้เลย</div>
+          {% endif %}
+        </section>
+
+        <section class="card">
+          <h2 class="section-title">🚚 ข้อมูลผู้สั่งซื้อและที่อยู่จัดส่ง</h2>
+          {% if not customer %}
+            <div style="font-size:0.85rem; background:#f0fdf4; border:1px solid #bbf7d0; padding:10px 12px; border-radius:8px; margin-bottom:12px;">
+              เป็นสมาชิกแล้ว? <a href="{{ url_for('customer_login') }}" style="color:#15803d; font-weight:600; text-decoration:underline;">เข้าสู่ระบบ</a>
+              เพื่อดึงที่อยู่อัตโนมัติ หรือ <a href="{{ url_for('register') }}" style="color:#15803d; font-weight:600; text-decoration:underline;">สมัครสมาชิกใหม่</a>
+            </div>
+          {% endif %}
+
+          <form action="{{ url_for('checkout') }}" method="POST">
+            <div class="form-group">
+              <label for="customer_name">ชื่อผู้รับ</label>
+              <input type="text" id="customer_name" name="customer_name" required
+                     value="{{ customer.name if customer else '' }}"
+                     placeholder="เช่น สมใจ รักสุขภาพ" />
+            </div>
+            <div class="form-group">
+              <label for="customer_phone">เบอร์โทรศัพท์</label>
+              <input type="text" id="customer_phone" name="customer_phone" required
+                     value="{{ customer.phone if customer else '' }}"
+                     placeholder="เช่น 0812345678" />
+            </div>
+            <div class="form-group">
+              <label for="shipping_address">ที่อยู่จัดส่ง</label>
+              <textarea id="shipping_address" name="shipping_address" rows="3" required
+                        placeholder="บ้านเลขที่ ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์">{{ customer.address if customer else '' }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;"
+                    {% if not cart_items %}disabled{% endif %}>
+              ✅ ยืนยันการสั่งซื้อและตัดสต๊อกอัตโนมัติ
+            </button>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const warningBox = document.getElementById('liveWarning');
+      const warningText = document.getElementById('liveWarningText');
+
+      function showWarning(msg) {
+        warningText.textContent = msg;
+        warningBox.style.display = 'flex';
+        warningBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      document.querySelectorAll('.js-stock-check').forEach(function (form) {
+        form.addEventListener('submit', function (e) {
+          const stock = parseInt(form.dataset.stock || '0', 10);
+          const veggie = form.dataset.veggie || 'สินค้า';
+          const qtyInput = form.querySelector('input[name="qty"]');
+          const qty = parseInt(qtyInput ? qtyInput.value : '0', 10);
+
+          if (stock <= 0) {
+            e.preventDefault();
+            showWarning('⚠️ สินค้าหมด: ' + veggie + ' ไม่มีสต๊อกคงเหลือในขณะนี้');
+            return;
+          }
+          if (isNaN(qty) || qty <= 0) {
+            e.preventDefault();
+            showWarning('⚠️ กรุณาระบุจำนวนกิโลกรัมอย่างน้อย 1 กก.');
+            return;
+          }
+          if (qty > stock) {
+            e.preventDefault();
+            showWarning('⚠️ แจ้งเตือน: ห้ามสั่งซื้อ ' + veggie + ' เกินจำนวนสต๊อกที่มีอยู่ (คงเหลือ ' + stock + ' กก.)');
+          }
+        });
+      });
+
+      const quickForm = document.getElementById('quickOrderForm');
+      if (quickForm) {
+        quickForm.addEventListener('submit', function (e) {
+          const select = document.getElementById('quick_farm_id');
+          const opt = select.options[select.selectedIndex];
+          const stock = parseInt(opt.dataset.stock || '0', 10);
+          const veggie = opt.dataset.veggie || 'สินค้า';
+          const qty = parseInt(document.getElementById('quick_qty').value || '0', 10);
+
+          if (stock <= 0) {
+            e.preventDefault();
+            showWarning('⚠️ สินค้าหมด: ' + veggie + ' ไม่มีสต๊อกคงเหลือ');
+            return;
+          }
+          if (qty > stock) {
+            e.preventDefault();
+            showWarning('⚠️ แจ้งเตือน: ห้ามสั่งซื้อ ' + veggie + ' เกินจำนวนสต๊อกที่มีอยู่ (คงเหลือ ' + stock + ' กก.)');
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
