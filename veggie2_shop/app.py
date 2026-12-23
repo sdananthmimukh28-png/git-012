@@ -480,6 +480,20 @@ def receipt(order_id: str):
     return render_template("receipt.html", order=order)
 
 
+@app.route("/manual")
+def manual():
+    """Render comprehensive application manual, Data Dictionary, DFD, ER-Diagram, and Flowcharts."""
+    data = load_data()
+    return render_template(
+        "manual.html",
+        customer=get_current_customer(data),
+        staff_user=session.get("staff_user"),
+        farm_count=len(data["farms"]),
+        member_count=len(data["members"]),
+        order_count=len(data["orders"]),
+    )
+
+
 @app.route("/register", methods=["GET", "POST"])
 def register():
     """Register a new customer member (name, phone, address, password)."""

@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คู่มือการใช้งานและเอกสารออกแบบระบบ - ผักบ้านไร่</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7f2;
+      --surface: #ffffff;
+      --primary: #15803d;
+      --primary-dark: #166534;
+      --border: #e2e8f0;
+      --muted: #64748b;
+      --text: #0f172a;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .navbar {
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .brand { font-size: 1.15rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .nav-btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.26); }
+    .nav-btn.accent { background: #facc15; color: #422006; font-weight: 600; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px 18px 60px; }
+
+    .hero {
+      background: linear-gradient(135deg, #14532d 0%, #15803d 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 1.55rem; }
+    .hero p { margin: 0; opacity: 0.92; font-size: 0.94rem; }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .toc a {
+      text-decoration: none;
+      background: #f0fdf4;
+      color: var(--primary-dark);
+      border: 1px solid #bbf7d0;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .toc a:hover { background: #dcfce7; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.05);
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.28rem;
+      color: var(--primary-dark);
+      border-bottom: 2px solid #dcfce7;
+      padding-bottom: 8px;
+    }
+    h3 {
+      margin: 20px 0 10px;
+      font-size: 1.05rem;
+      color: #0f172a;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 820px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .step-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .step-box ul, .step-box ol { margin: 8px 0 0; padding-left: 20px; }
+    .step-box li { margin-bottom: 6px; font-size: 0.92rem; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      margin-bottom: 16px;
+    }
+    th, td {
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f0fdf4; color: #14532d; font-weight: 600; }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: Consolas, monospace;
+      font-size: 0.85em;
+      color: #0f172a;
+    }
+    .key-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .pk { background: #fef08a; color: #854d0e; }
+    .fk { background: #dbeafe; color: #1e40af; }
+    .uk { background: #fae8ff; color: #86198f; }
+
+    .diagram-wrap {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0 20px;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .mermaid {
+      text-align: center;
+      font-family: 'Prompt', sans-serif;
+    }
+    .offline-note {
+      display: none;
+      text-align: left;
+      background: #fef9c3;
+      color: #854d0e;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .navbar, .toc, .no-print { display: none !important; }
+      .card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="{{ url_for('index') }}">🥬 ผักบ้านไร่ — คู่มือ &amp; เอกสารระบบ</a>
+    <nav class="nav-links">
+      <a class="nav-btn" href="{{ url_for('index') }}">🏠 กลับหน้าร้าน</a>
+      {% if customer %}
+        <a class="nav-btn" href="{{ url_for('member_products') }}">🌿 วางขายสินค้าของฉัน</a>
+      {% endif %}
+      {% if staff_user %}
+        <a class="nav-btn" href="{{ url_for('admin') }}">🛠️ ระบบหลังบ้าน</a>
+      {% else %}
+        <a class="nav-btn" href="{{ url_for('login') }}">🔑 เข้าหลังบ้าน</a>
+      {% endif %}
+      <button class="nav-btn accent no-print" onclick="window.print()">🖨️ พิมพ์ / บันทึก PDF</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>📖 คู่มือการใช้งานโปรแกรม &amp; เอกสารออกแบบระบบ</h1>
+        <p>รวมคู่มือผู้ใช้, Data Dictionary, ER-Diagram, Data Flow Diagram (DFD) และ Flowchart ของระบบ "ผักบ้านไร่"</p>
+      </div>
+      <div style="background:rgba(255,255,255,0.16); padding:10px 16px; border-radius:12px; font-size:0.88rem;">
+        สถานะฐานข้อมูลปัจจุบัน: <strong>{{ farm_count }}</strong> สวน | <strong>{{ member_count }}</strong> สมาชิก | <strong>{{ order_count }}</strong> บิล
+      </div>
+    </section>
+
+    <nav class="toc">
+      <strong>สารบัญด่วน:</strong>
+      <a href="#user-manual">1. คู่มือการใช้งานโปรแกรม</a>
+      <a href="#routes-ref">2. โครงสร้างเส้นทางระบบ (Routes)</a>
+      <a href="#data-dictionary">3. Data Dictionary</a>
+      <a href="#er-diagram">4. ER-Diagram</a>
+      <a href="#dfd">5. DFD (Level 0 &amp; Level 1)</a>
+      <a href="#flowchart">6. Flowchart การทำงาน</a>
+    </nav>
+
+    <!-- 1. User Manual -->
+    <section class="card" id="user-manual">
+      <h2>1. คู่มือการใช้งานโปรแกรม (User Manual)</h2>
+      <p>ระบบ <strong>"ผักบ้านไร่"</strong> พัฒนาด้วยภาษา Python (Flask Framework) และฐานข้อมูล JSON (<code>stock.json</code>) แบ่งสิทธิ์การใช้งานออกเป็น 3 กลุ่มหลัก ดังนี้:</p>
+
+      <div class="grid-2">
+        <div class="step-box">
+          <h3>🛒 ส่วนที่ 1: สำหรับลูกค้าทั่วไป (หน้าร้านค้า)</h3>
+          <ol>
+            <li><strong>ดูรายการผักจากสวนเกษตรกร:</strong> หน้าแรกแสดงข้อมูลผัก ชื่อสวน ราคา/กก. และจำนวนสต๊อกคงเหลือ</li>
+            <li><strong>ดูสถานะสินค้าอัตโนมัติ:</strong>
+              <ul>
+                <li><strong>แถบสีเขียว:</strong> สินค้าพร้อมจำหน่าย (สต๊อก &gt; 0)</li>
+                <li><strong>แถบสีแดง ("สินค้าหมด"):</strong> สต๊อกเป็น 0 และปุ่มสั่งซื้อจะถูกปิดใช้งาน</li>
+              </ul>
+            </li>
+            <li><strong>เลือกซื้อและตรวจสอบสต๊อก:</strong> ระบุจำนวนกิโลกรัมแล้วกด "ใส่ตะกร้า" หากระบุเกินสต๊อกที่มี ระบบจะแสดง <strong>แถบแจ้งเตือนสีเหลือง</strong> ทันที</li>
+            <li><strong>ยืนยันสั่งซื้อและออกใบเสร็จ:</strong> กรอกชื่อผู้รับ เบอร์โทร และที่อยู่จัดส่ง (หากล็อกอินสมาชิก ระบบจะเติมให้อัตโนมัติ) แล้วกดยืนยัน ระบบจะ <strong>หักลบสต๊อกทันที</strong> เพิ่มยอดขายรวมของร้าน และพาไปหน้าใบเสร็จรับเงินที่พิมพ์/บันทึกเป็น PDF ได้</li>
+          </ol>
+        </div>
+
+        <div class="step-box">
+          <h3>🌿 ส่วนที่ 2: สำหรับสมาชิก (สั่งซื้อ + วางขายสินค้าเอง)</h3>
+          <ol>
+            <li><strong>สมัครสมาชิกใหม่ (<code>/register</code>):</strong> กรอกชื่อ-นามสกุล, เบอร์โทรศัพท์ (ห้ามซ้ำ), ที่อยู่จัดส่ง และรหัสผ่านอย่างน้อย 4 ตัวอักษร</li>
+            <li><strong>เข้าสู่ระบบลูกค้า (<code>/customer/login</code>):</strong> ใช้เบอร์โทรศัพท์และรหัสผ่านที่สมัครไว้</li>
+            <li><strong>วางขายสินค้าของตนเอง (<code>/member/products</code>):</strong>
+              <ul>
+                <li>คลิกปุ่ม <strong>"🌿 วางขายสินค้าของฉัน"</strong> ที่แถบเมนูด้านบน</li>
+                <li>กรอกชื่อสวน/แหล่งปลูก ชื่อผัก ราคา (บาท/กก.) และสต๊อกเริ่มต้น เพื่อลงขายบนหน้าร้าน</li>
+                <li>สามารถ <strong>เติมสต๊อก แก้ไขราคา/ข้อมูล หรือลบ</strong> เฉพาะสินค้าของตนเองได้</li>
+                <li>ดู <strong>ยอดขายส่วนตัวและรายการคำสั่งซื้อ</strong> (พร้อมที่อยู่จัดส่งของลูกค้า) ได้ในหน้าเดียว</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+
+        <div class="step-box">
+          <h3>🛠️ ส่วนที่ 3: สำหรับพนักงานและเจ้าของร้าน (หลังบ้าน)</h3>
+          <ol>
+            <li><strong>เข้าสู่ระบบหลังบ้าน (<code>/login</code>):</strong>
+              <ul>
+                <li>บัญชีพนักงาน: ชื่อผู้ใช้ <code>staff</code> / รหัสผ่าน <code>staff1234</code></li>
+                <li>บัญชีเจ้าของร้าน: ชื่อผู้ใช้ <code>admin</code> / รหัสผ่าน <code>admin1234</code></li>
+              </ul>
+            </li>
+            <li><strong>พนักงานเพิ่มผลผลิตเข้าสต๊อก:</strong> ในหน้า <code>/admin</code> เลือกสวน/ชนิดผัก กรอกจำนวน กก. ที่รับเข้าใหม่และหมายเหตุ แล้วกดบันทึก ระบบจะบวกสต๊อกและเก็บประวัติลง <code>harvest_logs</code></li>
+            <li><strong>จัดการสวนและตรวจสอบออเดอร์:</strong> เพิ่มสวน/ผักใหม่ แก้ไขราคาหรือสต๊อก ลบสวน ดูยอดขายรวม ดูรายชื่อสมาชิก และเปิดใบเสร็จของทุกคำสั่งซื้อได้</li>
+          </ol>
+        </div>
+
+        <div class="step-box">
+          <h3>⚙️ ส่วนที่ 4: การติดตั้งและรันโปรแกรม (Developer Setup)</h3>
+          <ol>
+            <li>เปิด Terminal เข้าไปที่โฟลเดอร์ <code>veggie2_shop</code></li>
+            <li>ติดตั้งแพ็กเกจที่จำเป็น: <code>pip install -r requirements.txt</code></li>
+            <li>รันเซิร์ฟเวอร์ Python: <code>python app.py</code></li>
+            <li>เปิดเว็บเบราว์เซอร์ไปที่ <code>http://127.0.0.1:5000</code></li>
+            <li>ดูไฟล์เอกสารฉบับเต็มแบบ Markdown ได้ที่ <code>veggie2_shop/DOCS.md</code></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Routes Reference -->
+    <section class="card" id="routes-ref">
+      <h2>2. โครงสร้างเส้นทางระบบ (Web Routes &amp; Endpoints)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>URL Route</th>
+              <th>Method</th>
+              <th>สิทธิ์การเข้าถึง</th>
+              <th>เทมเพลต / การทำงานหลัก</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>/</code></td><td>GET</td><td>ทุกคน</td><td><code>index.html</code> — แสดงสินค้าทุกสวน ตะกร้า ที่อยู่จัดส่ง ประวัติซื้อ และยอดขายรวม</td></tr>
+            <tr><td><code>/cart/add</code></td><td>POST</td><td>ทุกคน</td><td>ตรวจสอบสต๊อกห้ามสั่งเกิน แล้วเพิ่มสินค้าเข้า Session Cart</td></tr>
+            <tr><td><code>/cart/update/&lt;farm_id&gt;</code></td><td>POST</td><td>ทุกคน</td><td>อัปเดตจำนวนกิโลกรัมหรือลบรายการออกจากตะกร้า</td></tr>
+            <tr><td><code>/cart/clear</code></td><td>POST</td><td>ทุกคน</td><td>ล้างรายการสินค้าในตะกร้าทั้งหมด</td></tr>
+            <tr><td><code>/checkout</code></td><td>POST</td><td>ทุกคน</td><td>ตรวจสอบสต๊อกแบบ Atomic ตัดสต๊อกใน <code>stock.json</code> บันทึกบิลและพาไปใบเสร็จ</td></tr>
+            <tr><td><code>/receipt/&lt;order_id&gt;</code></td><td>GET</td><td>ทุกคน</td><td><code>receipt.html</code> — แสดงใบเสร็จรับเงินและปุ่มพิมพ์ / บันทึก PDF</td></tr>
+            <tr><td><code>/register</code></td><td>GET, POST</td><td>ทุกคน</td><td><code>register.html</code> — สมัครสมาชิกใหม่ (แฮชรหัสผ่านด้วย scrypt)</td></tr>
+            <tr><td><code>/customer/login</code></td><td>GET, POST</td><td>ทุกคน</td><td><code>customer_login.html</code> — เข้าสู่ระบบสมาชิกด้วยเบอร์โทรและรหัสผ่าน</td></tr>
+            <tr><td><code>/customer/logout</code></td><td>GET</td><td>สมาชิก</td><td>ออกจากระบบสมาชิก</td></tr>
+            <tr><td><code>/member/products</code></td><td>GET</td><td>สมาชิกเท่านั้น</td><td><code>member_products.html</code> — แดชบอร์ดวางขายสินค้าและดูออเดอร์ของสมาชิก</td></tr>
+            <tr><td><code>/member/products/add</code></td><td>POST</td><td>สมาชิกเท่านั้น</td><td>เพิ่มรายการสินค้าใหม่ของสมาชิกเข้าสู่หน้าร้าน</td></tr>
+            <tr><td><code>/member/products/restock/&lt;farm_id&gt;</code></td><td>POST</td><td>เจ้าของสินค้า</td><td>เติมสต๊อกสินค้าของสมาชิกและบันทึกประวัติใน <code>harvest_logs</code></td></tr>
+            <tr><td><code>/member/products/edit/&lt;farm_id&gt;</code></td><td>POST</td><td>เจ้าของสินค้า</td><td>แก้ไขข้อมูลสินค้าของสมาชิก</td></tr>
+            <tr><td><code>/member/products/delete/&lt;farm_id&gt;</code></td><td>POST</td><td>เจ้าของสินค้า</td><td>ลบสินค้าของสมาชิกออกจากระบบ</td></tr>
+            <tr><td><code>/login</code> / <code>/logout</code></td><td>GET, POST</td><td>พนักงาน/เจ้าของร้าน</td><td><code>login.html</code> — ยืนยันตัวตนเข้าสู่ระบบหลังบ้าน</td></tr>
+            <tr><td><code>/admin</code></td><td>GET</td><td>พนักงาน/เจ้าของร้าน</td><td><code>admin.html</code> — แดชบอร์ดสรุปยอดขาย จัดการสวน ออเดอร์ และสมาชิก</td></tr>
+            <tr><td><code>/admin/produce/add-stock</code></td><td>POST</td><td>พนักงาน/เจ้าของร้าน</td><td>พนักงานเพิ่มผลผลิตเข้าสต๊อกของสวนและบันทึก <code>harvest_logs</code></td></tr>
+            <tr><td><code>/admin/farm/add</code> / <code>edit</code> / <code>delete</code></td><td>POST</td><td>พนักงาน/เจ้าของร้าน</td><td>เพิ่ม แก้ไข หรือลบข้อมูลสวนเกษตรกรในระบบ</td></tr>
+            <tr><td><code>/manual</code></td><td>GET</td><td>ทุกคน</td><td><code>manual.html</code> — หน้าคู่มือโปรแกรม Data Dictionary, ER, DFD และ Flowchart</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Data Dictionary -->
+    <section class="card" id="data-dictionary">
+      <h2>3. พจนานุกรมข้อมูล (Data Dictionary)</h2>
+      <p>ระบบจัดเก็บข้อมูลถาวรในไฟล์ <code>stock.json</code> (UTF-8 JSON) แบ่งเป็น 6 โครงสร้างข้อมูลหลัก และ 1 โครงสร้าง Session ชั่วคราว:</p>
+
+      <h3>3.1 ตาราง <code>farms</code> (ข้อมูลสวนเกษตรกรและสินค้าผักสด)</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>ชื่อฟิลด์ (Field)</th><th>ชนิดข้อมูล</th><th>ข้อกำหนด / Key</th><th>คำอธิบาย</th><th>ตัวอย่างข้อมูล</th></tr></thead>
+          <tbody>
+            <tr><td><code>id</code></td><td>Integer</td><td><span class="key-badge pk">PK</span> NOT NULL</td><td>รหัสอ้างอิงสวน/สินค้า (รันอัตโนมัติ)</td><td><code>1</code></td></tr>
+            <tr><td><code>farm_name</code></td><td>String</td><td>NOT NULL</td><td>ชื่อสวนเกษตรกรหรือแหล่งปลูก</td><td><code>สวนลุงสมชาย (เชียงใหม่)</code></td></tr>
+            <tr><td><code>veggie_name</code></td><td>String</td><td>NOT NULL</td><td>ชื่อชนิดผักหรือผลผลิตที่จำหน่าย</td><td><code>ผักกาดขาว</code></td></tr>
+            <tr><td><code>price</code></td><td>Integer / Float</td><td>&gt; 0, NOT NULL</td><td>ราคาขายต่อกิโลกรัม (บาท/กก.)</td><td><code>25</code></td></tr>
+            <tr><td><code>stock</code></td><td>Integer</td><td>&gt;= 0, NOT NULL</td><td>จำนวนสต๊อกคงเหลือปัจจุบัน (กิโลกรัม)</td><td><code>50</code></td></tr>
+            <tr><td><code>owner_member_id</code></td><td>Integer / Null</td><td><span class="key-badge fk">FK → members.id</span></td><td>รหัสสมาชิกผู้วางขาย (ไม่มีค่า = สินค้าของร้านหลัก)</td><td><code>1</code></td></tr>
+            <tr><td><code>owner_name</code></td><td>String / Null</td><td>NULLABLE</td><td>ชื่อสมาชิกเจ้าของสินค้าที่แสดงบนหน้าร้าน</td><td><code>สมใจ รักเธอ</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3.2 ตาราง <code>members</code> (ข้อมูลสมาชิกลูกค้าและสมาชิกผู้ขาย)</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>ชื่อฟิลด์ (Field)</th><th>ชนิดข้อมูล</th><th>ข้อกำหนด / Key</th><th>คำอธิบาย</th><th>ตัวอย่างข้อมูล</th></tr></thead>
+          <tbody>
+            <tr><td><code>id</code></td><td>Integer</td><td><span class="key-badge pk">PK</span> NOT NULL</td><td>รหัสประจำตัวสมาชิก</td><td><code>1</code></td></tr>
+            <tr><td><code>name</code></td><td>String</td><td>NOT NULL</td><td>ชื่อ-นามสกุลของสมาชิก</td><td><code>สมใจ รักเธอ</code></td></tr>
+            <tr><td><code>phone</code></td><td>String</td><td><span class="key-badge uk">UK</span> NOT NULL</td><td>เบอร์โทรศัพท์ (ใช้ยืนยันตัวตนเข้าสู่ระบบ ห้ามซ้ำ)</td><td><code>0812345678</code></td></tr>
+            <tr><td><code>address</code></td><td>String</td><td>NOT NULL</td><td>ที่อยู่จัดส่งเริ่มต้นของสมาชิก</td><td><code>100/2 หมู่ 12 ต.ใบ อ.ไม้</code></td></tr>
+            <tr><td><code>password_hash</code></td><td>String</td><td>NOT NULL</td><td>รหัสผ่านที่เข้ารหัสแบบแฮช (Werkzeug scrypt)</td><td><code>scrypt:32768:8:1$...</code></td></tr>
+            <tr><td><code>created_at</code></td><td>String</td><td>DD/MM/YYYY HH:MM:SS</td><td>วันเวลาที่สมัครสมาชิก</td><td><code>09/12/2026 10:22:11</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3.3 ตาราง <code>orders</code> (ข้อมูลหัวบิลคำสั่งซื้อ)</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>ชื่อฟิลด์ (Field)</th><th>ชนิดข้อมูล</th><th>ข้อกำหนด / Key</th><th>คำอธิบาย</th><th>ตัวอย่างข้อมูล</th></tr></thead>
+          <tbody>
+            <tr><td><code>order_id</code></td><td>String</td><td><span class="key-badge pk">PK</span> NOT NULL</td><td>เลขที่ใบเสร็จอัตโนมัติ (รูปแบบ <code>INV-YYYYMMDD-NNNN</code>)</td><td><code>INV-20261209-0001</code></td></tr>
+            <tr><td><code>created_at</code></td><td>String</td><td>DD/MM/YYYY HH:MM:SS</td><td>วันเวลาที่ยืนยันการสั่งซื้อ</td><td><code>09/12/2026 10:14:00</code></td></tr>
+            <tr><td><code>member_id</code></td><td>Integer / Null</td><td><span class="key-badge fk">FK → members.id</span></td><td>รหัสสมาชิกผู้สั่งซื้อ (<code>null</code> หากสั่งซื้อแบบผู้เยี่ยมชม)</td><td><code>1</code> หรือ <code>null</code></td></tr>
+            <tr><td><code>customer_name</code></td><td>String</td><td>NOT NULL</td><td>ชื่อผู้รับสินค้าในบิล</td><td><code>สมใจ รักเธอ</code></td></tr>
+            <tr><td><code>customer_phone</code></td><td>String</td><td>NOT NULL</td><td>เบอร์โทรศัพท์ผู้รับสินค้า</td><td><code>0882468864</code></td></tr>
+            <tr><td><code>shipping_address</code></td><td>String</td><td>NOT NULL</td><td>ที่อยู่สำหรับจัดส่งสินค้า</td><td><code>100/2 หมู่ 12 ...</code></td></tr>
+            <tr><td><code>items</code></td><td>Array&lt;Object&gt;</td><td>NOT NULL</td><td>รายการสินค้าย่อยในบิล (ดูตาราง 3.4)</td><td><code>[...]</code></td></tr>
+            <tr><td><code>total_amount</code></td><td>Float</td><td>&gt;= 0, NOT NULL</td><td>ยอดเงินรวมสุทธิของคำสั่งซื้อ (บาท)</td><td><code>140.0</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3.4 โครงสร้างย่อย <code>orders[].items</code> (รายการสินค้าในคำสั่งซื้อ)</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>ชื่อฟิลด์ (Field)</th><th>ชนิดข้อมูล</th><th>ข้อกำหนด / Key</th><th>คำอธิบาย</th><th>ตัวอย่างข้อมูล</th></tr></thead>
+          <tbody>
+            <tr><td><code>farm_id</code></td><td>Integer</td><td><span class="key-badge fk">FK → farms.id</span></td><td>รหัสสวน/สินค้าที่สั่งซื้อ</td><td><code>1</code></td></tr>
+            <tr><td><code>farm_name</code></td><td>String</td><td>NOT NULL</td><td>ชื่อสวน ณ เวลาที่สั่งซื้อ (Snapshot)</td><td><code>สวนลุงสมชาย (เชียงใหม่)</code></td></tr>
+            <tr><td><code>veggie_name</code></td><td>String</td><td>NOT NULL</td><td>ชื่อผัก ณ เวลาที่สั่งซื้อ</td><td><code>ผักกาดขาว</code></td></tr>
+            <tr><td><code>price</code></td><td>Integer / Float</td><td>&gt; 0, NOT NULL</td><td>ราคาต่อกิโลกรัม ณ เวลาสั่งซื้อ</td><td><code>25</code></td></tr>
+            <tr><td><code>qty</code></td><td>Integer</td><td>&gt; 0, NOT NULL</td><td>จำนวนกิโลกรัมที่สั่งซื้อ</td><td><code>2</code></td></tr>
+            <tr><td><code>subtotal</code></td><td>Float</td><td>&gt; 0, NOT NULL</td><td>ราคารวมของรายการ (<code>price * qty</code>)</td><td><code>50.0</code></td></tr>
+            <tr><td><code>owner_member_id</code></td><td>Integer / Null</td><td><span class="key-badge fk">FK → members.id</span></td><td>รหัสสมาชิกเจ้าของสินค้า (ใช้คำนวณยอดขายสมาชิก)</td><td><code>1</code> หรือ <code>null</code></td></tr>
+            <tr><td><code>owner_name</code></td><td>String / Null</td><td>NULLABLE</td><td>ชื่อสมาชิกเจ้าของสินค้า</td><td><code>สมใจ รักเธอ</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3.5 ตาราง <code>staff_accounts</code> (บัญชีพนักงานและเจ้าของร้าน)</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>ชื่อฟิลด์ (Field)</th><th>ชนิดข้อมูล</th><th>ข้อกำหนด / Key</th><th>คำอธิบาย</th><th>ตัวอย่างข้อมูล</th></tr></thead>
+          <tbody>
+            <tr><td><code>username</code></td><td>String</td><td><span class="key-badge pk">PK</span> NOT NULL</td><td>ชื่อบัญชีสำหรับเข้าสู่ระบบหลังบ้าน</td><td><code>staff</code>, <code>admin</code></td></tr>
+            <tr><td><code>name</code></td><td>String</td><td>NOT NULL</td><td>ชื่อที่แสดงในระบบหลังบ้าน</td><td><code>พนักงานประจำสวน</code></td></tr>
+            <tr><td><code>role</code></td><td>String</td><td>NOT NULL</td><td>บทบาท (<code>พนักงาน</code> / <code>เจ้าของร้าน</code>)</td><td><code>พนักงาน</code></td></tr>
+            <tr><td><code>password_hash</code></td><td>String</td><td>NOT NULL</td><td>รหัสผ่านที่เข้ารหัสแบบแฮช</td><td><code>scrypt:32768:8:1$...</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3.6 ตาราง <code>harvest_logs</code> (ประวัติการเพิ่มผลผลิต / เติมสต๊อก)</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>ชื่อฟิลด์ (Field)</th><th>ชนิดข้อมูล</th><th>ข้อกำหนด / Key</th><th>คำอธิบาย</th><th>ตัวอย่างข้อมูล</th></tr></thead>
+          <tbody>
+            <tr><td><code>logged_at</code></td><td>String</td><td>DD/MM/YYYY HH:MM:SS</td><td>วันเวลาที่บันทึกเพิ่มผลผลิต</td><td><code>09/12/2026 10:32:45</code></td></tr>
+            <tr><td><code>staff_username</code></td><td>String</td><td><span class="key-badge fk">FK</span> NOT NULL</td><td>รหัสผู้บันทึก (เช่น <code>staff</code> หรือ <code>member:1</code>)</td><td><code>staff</code></td></tr>
+            <tr><td><code>staff_name</code></td><td>String</td><td>NOT NULL</td><td>ชื่อผู้บันทึกเพิ่มผลผลิต</td><td><code>พนักงานประจำสวน</code></td></tr>
+            <tr><td><code>staff_role</code></td><td>String</td><td>NOT NULL</td><td>บทบาทของผู้บันทึก (พนักงาน / เจ้าของร้าน / สมาชิกผู้ขาย)</td><td><code>พนักงาน</code></td></tr>
+            <tr><td><code>farm_id</code></td><td>Integer</td><td><span class="key-badge fk">FK → farms.id</span></td><td>รหัสสวนที่ถูกเพิ่มผลผลิต</td><td><code>1</code></td></tr>
+            <tr><td><code>farm_name</code></td><td>String</td><td>NOT NULL</td><td>ชื่อสวนเกษตรกร</td><td><code>สวนลุงสมชาย (เชียงใหม่)</code></td></tr>
+            <tr><td><code>veggie_name</code></td><td>String</td><td>NOT NULL</td><td>ชื่อผักที่เพิ่มสต๊อก</td><td><code>ผักกาดขาว</code></td></tr>
+            <tr><td><code>added_qty</code></td><td>Integer</td><td>&gt; 0, NOT NULL</td><td>จำนวนกิโลกรัมที่เพิ่มเข้าสต๊อก</td><td><code>20</code></td></tr>
+            <tr><td><code>previous_stock</code></td><td>Integer</td><td>&gt;= 0, NOT NULL</td><td>สต๊อกก่อนเพิ่ม (กก.)</td><td><code>50</code></td></tr>
+            <tr><td><code>new_stock</code></td><td>Integer</td><td>&gt;= 0, NOT NULL</td><td>สต๊อกหลังเพิ่ม (กก.)</td><td><code>70</code></td></tr>
+            <tr><td><code>note</code></td><td>String</td><td>NOT NULL</td><td>หมายเหตุการรับผลผลิตเข้าสต๊อก</td><td><code>เก็บเกี่ยวรอบเช้า</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3.7 ข้อมูลใน <code>Flask Session</code> (หน่วยความจำชั่วคราวต่อผู้ใช้)</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>คีย์ใน Session</th><th>ชนิดข้อมูล</th><th>คำอธิบาย</th></tr></thead>
+          <tbody>
+            <tr><td><code>cart</code></td><td>Dict&lt;str, int&gt;</td><td>เก็บรายการตะกร้าสินค้าของผู้ใช้ในรูปแบบ <code>{"farm_id": qty}</code></td></tr>
+            <tr><td><code>customer_id</code></td><td>Integer</td><td>เก็บรหัสสมาชิกที่กำลังล็อกอินอยู่ (<code>members.id</code>)</td></tr>
+            <tr><td><code>staff_user</code></td><td>Dict&lt;str, str&gt;</td><td>เก็บข้อมูลพนักงาน/เจ้าของร้านที่ล็อกอินหลังบ้าน (<code>username</code>, <code>name</code>, <code>role</code>)</td></tr>
+            <tr><td><code>guest_order_ids</code></td><td>Array&lt;String&gt;</td><td>เก็บเลขที่บิลของลูกค้าที่ไม่ได้ล็อกอิน เพื่อแสดงประวัติซื้อในรอบนั้น</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. ER-Diagram -->
+    <section class="card" id="er-diagram">
+      <h2>4. แผนภาพความสัมพันธ์ของข้อมูล (ER-Diagram)</h2>
+      <p>แสดง Entity, Primary Key (PK), Foreign Key (FK), Unique Key (UK) และความสัมพันธ์ (Cardinality) ทั้งหมดภายในระบบ:</p>
+      <div class="offline-note" id="offlineNotice">
+        ⚠️ ไม่สามารถโหลดไลบรารี Mermaid จากอินเทอร์เน็ตได้ในขณะนี้ ระบบจึงแสดงโค้ดต้นฉบับของแผนภาพด้านล่างแทน (เมื่อเปิดแบบออนไลน์แผนภาพจะวาดอัตโนมัติ)
+      </div>
+      <div class="diagram-wrap">
+        <pre class="mermaid">
+erDiagram
+    MEMBERS ||--o{ FARMS : "owns_listing (0..N)"
+    MEMBERS ||--o{ ORDERS : "places (0..N)"
+    ORDERS ||--|{ ORDER_ITEMS : "contains (1..N)"
+    FARMS ||--o{ ORDER_ITEMS : "sold_in (0..N)"
+    FARMS ||--o{ HARVEST_LOGS : "restocked (0..N)"
+    STAFF_ACCOUNTS ||--o{ HARVEST_LOGS : "logs (0..N)"
+
+    MEMBERS {
+        int id PK
+        string name
+        string phone UK
+        string address
+        string password_hash
+        string created_at
+    }
+    FARMS {
+        int id PK
+        string farm_name
+        string veggie_name
+        float price
+        int stock
+        int owner_member_id FK
+        string owner_name
+    }
+    ORDERS {
+        string order_id PK
+        string created_at
+        int member_id FK
+        string customer_name
+        string customer_phone
+        string shipping_address
+        float total_amount
+    }
+    ORDER_ITEMS {
+        int farm_id FK
+        string farm_name
+        string veggie_name
+        float price
+        int qty
+        float subtotal
+        int owner_member_id FK
+        string owner_name
+    }
+    STAFF_ACCOUNTS {
+        string username PK
+        string name
+        string role
+        string password_hash
+    }
+    HARVEST_LOGS {
+        string logged_at
+        string staff_username FK
+        string staff_name
+        string staff_role
+        int farm_id FK
+        string farm_name
+        string veggie_name
+        int added_qty
+        int previous_stock
+        int new_stock
+        string note
+    }
+        </pre>
+      </div>
+    </section>
+
+    <!-- 5. DFD -->
+    <section class="card" id="dfd">
+      <h2>5. แผนภาพการไหลของข้อมูล (Data Flow Diagram - DFD)</h2>
+
+      <h3>5.1 Context Diagram (DFD Level 0)</h3>
+      <p>แสดงภาพรวมการรับ-ส่งข้อมูลระหว่างผู้ใช้งานภายนอก 3 กลุ่มกับระบบหลัก <code>ผักบ้านไร่</code>:</p>
+      <div class="diagram-wrap">
+        <pre class="mermaid">
+flowchart LR
+    Guest["ลูกค้าทั่วไป"]
+    Member["สมาชิกผู้ซื้อ / ผู้ขาย"]
+    Staff["พนักงาน / เจ้าของร้าน"]
+    Sys(("0. ระบบสั่งซื้อผักสดออนไลน์\nผักบ้านไร่"))
+    D1[("D1: stock.json")]
+    D2[("D2: Flask Session")]
+
+    Guest -- "เลือกสินค้า, จำนวน กก., ข้อมูลจัดส่ง" --> Sys
+    Sys -- "รายการผัก, สถานะเขียว/แดง, แจ้งเตือนสีเหลือง, ใบเสร็จ" --> Guest
+
+    Member -- "สมัครสมาชิก, ล็อกอิน, ข้อมูลผักวางขาย, คำสั่งซื้อ" --> Sys
+    Sys -- "ที่อยู่อัตโนมัติ, ยอดขายส่วนตัว, ออเดอร์เข้าสินค้า, ใบเสร็จ" --> Member
+
+    Staff -- "ล็อกอินหลังบ้าน, เพิ่มผลผลิต, เพิ่ม/แก้/ลบสวน" --> Sys
+    Sys -- "สรุปยอดขายรวม, สต๊อก, ประวัติเพิ่มผลผลิต, ที่อยู่ส่งของ" --> Staff
+
+    Sys <--> D1
+    Sys <--> D2
+        </pre>
+      </div>
+
+      <h3>5.2 DFD Level 1 (แผนภาพการไหลของข้อมูลระดับที่ 1)</h3>
+      <p>แยกกระบวนการทำงานย่อยออกเป็น 5 โปรเซสหลักและการเชื่อมต่อกับ Data Store แต่ละส่วน:</p>
+      <div class="diagram-wrap">
+        <pre class="mermaid">
+flowchart TD
+    Cust["ลูกค้า / สมาชิก"]
+    Seller["สมาชิกผู้ขาย"]
+    Staff["พนักงาน / เจ้าของร้าน"]
+
+    P1(("1.0 จัดการสมาชิก\nและยืนยันตัวตน"))
+    P2(("2.0 แสดงสินค้า\nและจัดการตะกร้า"))
+    P3(("3.0 สั่งซื้อ ตัดสต๊อก\nและออกใบเสร็จ"))
+    P4(("4.0 จัดการสินค้า\nของสมาชิกผู้ขาย"))
+    P5(("5.0 หลังบ้าน เพิ่มผลผลิต\nและสรุปยอดขาย"))
+
+    D1[("D1: farms")]
+    D2[("D2: members")]
+    D3[("D3: orders")]
+    D4[("D4: staff_accounts")]
+    D5[("D5: harvest_logs")]
+    D6[("D6: Session Cart")]
+
+    Cust -- "ข้อมูลสมัคร/ล็อกอิน" --> P1
+    P1 <--> D2
+    P1 -- "customer_id" --> Cust
+
+    Cust -- "เลือกสวน, จำนวน กก." --> P2
+    D1 -- "ราคา, สต๊อกคงเหลือ" --> P2
+    P2 <--> D6
+    P2 -- "สถานะเขียว/แดง, แจ้งเตือนเกินสต๊อก" --> Cust
+
+    Cust -- "ยืนยันสั่งซื้อ, ที่อยู่จัดส่ง" --> P3
+    D6 -- "รายการในตะกร้า" --> P3
+    P3 <-- "ตรวจสอบ/ตัดสต๊อก" --> D1
+    P3 -- "บันทึกบิลใหม่" --> D3
+    P3 -- "ใบเสร็จรับเงิน PDF" --> Cust
+
+    Seller -- "เพิ่ม/เติมสต๊อก/แก้/ลบสินค้า" --> P4
+    D2 -- "ตรวจสิทธิ์สมาชิก" --> P4
+    P4 <--> D1
+    P4 -- "บันทึกประวัติ" --> D5
+    D3 -- "ออเดอร์ของสมาชิก" --> P4
+    P4 -- "ยอดขายส่วนตัวและรายการสั่งซื้อ" --> Seller
+
+    Staff -- "ล็อกอิน, เพิ่มผลผลิต, จัดการสวน" --> P5
+    D4 -- "ตรวจสอบรหัสพนักงาน/เจ้าของ" --> P5
+    P5 <--> D1
+    P5 <--> D5
+    D3 -- "ยอดขายรวมและที่อยู่ส่งของ" --> P5
+    D2 -- "รายชื่อสมาชิก" --> P5
+    P5 -- "แดชบอร์ดหลังบ้าน" --> Staff
+        </pre>
+      </div>
+    </section>
+
+    <!-- 6. Flowchart -->
+    <section class="card" id="flowchart">
+      <h2>6. ผังงานการทำงานของระบบ (Flowcharts)</h2>
+
+      <h3>6.1 Flowchart การสั่งซื้อ ตรวจสอบสต๊อกเกิน และตัดสต๊อกอัตโนมัติ</h3>
+      <div class="diagram-wrap">
+        <pre class="mermaid">
+flowchart TD
+    A(["เริ่มต้น (Start)"]) --> B["แสดงข้อมูลผักทุกสวนและสถานะสต๊อก"]
+    B --> C{"สต๊อก > 0 หรือไม่?"}
+    C -- "ไม่ (stock = 0)" --> D["แสดงแถบสีแดง 'สินค้าหมด' และปิดปุ่มสั่งซื้อ"]
+    C -- "ใช่ (stock > 0)" --> E["แสดงแถบสีเขียว 'พร้อมจำหน่าย'"]
+    E --> F["ผู้ใช้เลือกสวนและกรอกจำนวน กก. กดใส่ตะกร้า"]
+    F --> G{"จำนวนรวมในตะกร้า <= สต๊อก?"}
+    G -- "ไม่ (สั่งเกินสต๊อก)" --> H["แสดงข้อความแจ้งเตือนสีเหลือง"]
+    H --> F
+    G -- "ใช่" --> I["บันทึกลง Session Cart"]
+    I --> J["กรอกชื่อ เบอร์โทร ที่อยู่ แล้วกดยืนยันสั่งซื้อ"]
+    J --> K{"ตรวจสอบสต๊อกจริงอีกรอบผ่าน?"}
+    K -- "ไม่ผ่าน" --> H
+    K -- "ผ่าน" --> L["หักลบสต๊อกใน stock.json ทันที"]
+    L --> M["บันทึกบิลใน orders และบวกยอดขายรวม"]
+    M --> N["ล้างตะกร้าและแสดงหน้าใบเสร็จรับเงิน"]
+    N --> O(["จบการทำงาน (End)"])
+        </pre>
+      </div>
+
+      <h3>6.2 Flowchart การสมัครสมาชิกและวางขายสินค้าของสมาชิก</h3>
+      <div class="diagram-wrap">
+        <pre class="mermaid">
+flowchart TD
+    S1(["เริ่มต้น"]) --> S2{"เป็นสมาชิกและล็อกอินแล้ว?"}
+    S2 -- "ยังไม่เป็นสมาชิก" --> S3["ไปหน้าสมัครสมาชิก (/register)"]
+    S3 --> S4["กรอกชื่อ เบอร์โทร ที่อยู่ รหัสผ่าน"]
+    S4 --> S5{"เบอร์โทรซ้ำในระบบ?"}
+    S5 -- "ซ้ำ" --> S6["แจ้งเตือนสีเหลือง ให้ใช้เบอร์อื่นหรือเข้าสู่ระบบ"]
+    S6 --> S4
+    S5 -- "ไม่ซ้ำ" --> S7["แฮชรหัสผ่าน บันทึกสมาชิก และเข้าสู่ระบบ"]
+    S2 -- "ล็อกอินแล้ว" --> S8["เข้าหน้าวางขายสินค้าของฉัน (/member/products)"]
+    S7 --> S8
+    S8 --> S9["เลือก: วางขายสินค้าใหม่ / เติมสต๊อก / แก้ไข / ลบ"]
+    S9 --> S10{"ตรวจสอบสิทธิ์ owner_member_id ตรงกัน?"}
+    S10 -- "ไม่ตรง" --> S11["ปฏิเสธสิทธิ์ แจ้งเตือนสีแดง"]
+    S10 -- "ตรง" --> S12["บันทึกข้อมูลลง farms และ harvest_logs"]
+    S12 --> S13["สินค้าแสดงบนหน้าร้านหลักทันที"]
+    S13 --> S14(["จบการทำงาน"])
+        </pre>
+      </div>
+
+      <h3>6.3 Flowchart ระบบหลังบ้านและการเพิ่มผลผลิตของพนักงาน</h3>
+      <div class="diagram-wrap">
+        <pre class="mermaid">
+flowchart TD
+    A1(["เริ่มต้น"]) --> A2["เปิดหน้าเข้าสู่ระบบหลังบ้าน (/login)"]
+    A2 --> A3["กรอกชื่อผู้ใช้ (staff / admin) และรหัสผ่าน"]
+    A3 --> A4{"รหัสผ่านถูกต้อง?"}
+    A4 -- "ไม่ถูกต้อง" --> A5["แจ้งเตือนสีแดง กรอกใหม่"]
+    A5 --> A3
+    A4 -- "ถูกต้อง" --> A6["เข้าสู่แดชบอร์ดหลังบ้าน (/admin)"]
+    A6 --> A7{"เลือกการดำเนินการ"}
+    A7 -- "เพิ่มผลผลิต" --> A8["เลือกสวน ระบุจำนวน กก. ที่เพิ่ม + หมายเหตุ"]
+    A8 --> A9["บวกสต๊อกเพิ่มใน farms และบันทึก harvest_logs"]
+    A7 -- "จัดการสวน" --> A10["เพิ่มสวนใหม่ / แก้ไขราคา-สต๊อก / ลบสวน"]
+    A7 -- "ตรวจสอบรายงาน" --> A11["ดูยอดขายรวม ที่อยู่จัดส่งลูกค้า และรายชื่อสมาชิก"]
+    A9 --> A12(["เสร็จสิ้น"])
+    A10 --> A12
+    A11 --> A12
+        </pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"
+          onerror="document.getElementById('offlineNotice').style.display='block';"></script>
+  <script>
+    if (window.mermaid) {
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: 'default',
+        securityLevel: 'loose',
+        fontFamily: 'Prompt, sans-serif'
+      });
+    } else {
+      document.getElementById('offlineNotice').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
